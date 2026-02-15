@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#f4f6fb;
+  padding:20px;
+}
+
+/* DASHBOARD */
+.dashboard{
+  max-width:1200px;
+  margin:auto;
+}
+
+/* CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+
+.card{
+  padding:20px;
+  border-radius:15px;
+  color:white;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card h2{
+  font-size:32px;
+}
+
+.card p{
+  margin-top:5px;
+}
+
+/* Card Colors */
+.blue{background:#4f46e5;}
+.green{background:#16a34a;}
+.orange{background:#f97316;}
+.red{background:#dc2626;}
+
+/* CHARTS */
+.charts{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+  margin-top:40px;
+}
+
+.chart-box{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <!-- DASHBOARD CARDS -->
+  <div class="cards">
+    <div class="card blue">
+      <h2 id="users">0</h2>
+      <p>Total Users</p>
+    </div>
+
+    <div class="card green">
+      <h2 id="sales">0</h2>
+      <p>Total Sales</p>
+    </div>
+
+    <div class="card orange">
+      <h2 id="orders">0</h2>
+      <p>Total Orders</p>
+    </div>
+
+    <div class="card red">
+      <h2 id="revenue">0</h2>
+      <p>Revenue</p>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts">
+    <div class="chart-box">
+      <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// LIVE COUNTING FUNCTION
+function animateCount(id, target){
+  let count = 0;
+  let interval = setInterval(() => {
+    count++;
+    document.getElementById(id).innerText = count;
+    if(count >= target) clearInterval(interval);
+  }, 20);
+}
+
+animateCount("users", 120);
+animateCount("sales", 80);
+animateCount("orders", 150);
+animateCount("revenue", 500);
+
+// BAR CHART
+new Chart(document.getElementById("barChart"), {
+  type: "bar",
+  data: {
+    labels: ["Jan","Feb","Mar","Apr","May"],
+    datasets: [{
+      label: "Monthly Sales",
+      data: [12, 19, 10, 15, 22],
+      backgroundColor: "#4f46e5"
+    }]
+  }
+});
+
+// PIE CHART
+new Chart(document.getElementById("pieChart"), {
+  type: "pie",
+  data: {
+    labels: ["Completed","Pending","Cancelled"],
+    datasets: [{
+      data: [60, 25, 15],
+      backgroundColor: ["#16a34a","#f97316","#dc2626"]
+    }]
+  }
+});
+</script>
+
+</body>
+</html>
